@@ -3,7 +3,6 @@
 
 tap "anomalyco/tap"
 tap "anthropics/tap"
-tap "sqldef/sqldef"
 
 # --- shell / terminal ---
 brew "starship"
@@ -43,7 +42,6 @@ brew "cocoapods"                 # ruby はこの依存として入る
 brew "grpcurl"
 brew "mkcert"
 brew "mysql-client"
-brew "sqldef/sqldef/mysqldef", trusted: true
 brew "poppler"
 
 # --- AI agents ---
