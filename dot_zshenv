@@ -1,0 +1,22 @@
+# ~/.zshenv
+# すべての zsh が読む（Claude Code が使う非対話シェルも含む）。
+# 環境変数と PATH だけを置き、出力やエイリアスは書かない。
+
+export LANG=ja_JP.UTF-8
+export EDITOR=nvim
+export VISUAL=nvim
+export GOPATH=$HOME/go
+
+# Homebrew（PATH / fpath / HOMEBREW_* を設定）
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+
+typeset -U path fpath   # 重複を自動で取り除く
+path=(
+  $HOME/.local/bin
+  $HOME/.local/share/mise/shims   # mise は shims のみ（activate は使わない）
+  $HOME/.cargo/bin
+  $GOPATH/bin
+  $path
+  $HOME/.orbstack/bin
+  $HOME/.lmstudio/bin
+)

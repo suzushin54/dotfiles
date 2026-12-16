@@ -1,0 +1,4 @@
+# ~/.zprofile
+# ログインシェルでは /etc/zprofile の path_helper が PATH を並べ替えて
+# /usr/bin が Homebrew より前に来てしまうため、.zshenv を読み直して順序を戻す。
+source ~/.zshenv
