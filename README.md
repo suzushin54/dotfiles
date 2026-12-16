@@ -1,104 +1,65 @@
 # My Dotfiles
 
-This repository contains my personal dotfiles managed with [chezmoi](https://www.chezmoi.io/). 
+Personal dotfiles for macOS, managed with [chezmoi](https://www.chezmoi.io/).
 
-## Prerequisites
+## Design
 
-- macOS
-- [Homebrew](https://brew.sh/)
+These dotfiles assume that most commands are run by an AI agent (Claude Code), and only some by hand.
 
-## Quick Start
+- **One shell: zsh.** Agents write bash/zsh syntax, so there is no separate interactive shell.
+- **`.zshenv`** holds environment variables and `PATH` only. Every zsh reads it, including the non-interactive shells agents use.
+- **`.zshrc`** has a short common part, then `[[ -n $CLAUDECODE ]] && return`. Everything below that line (vi mode, fzf, starship, aliases, autosuggestions) is for humans only.
+- **No alias shadows a standard command** (`cat`, `ls`, `rm`, `diff`, ...). Agents and pasted commands get the behavior they expect.
+- **Claude Code guard:** a `PreToolUse` hook (`~/.claude/hooks/guard-rm.sh`) asks for confirmation before any recursive `rm`.
 
-To set up a new machine with these dotfiles, follow these steps:
+## What is managed
 
-1. Install Homebrew:
+| Path | Purpose |
+| --- | --- |
+| `.zshenv`, `.zprofile`, `.zshrc` | Shell |
+| `.config/starship.toml` | Prompt (human shells only) |
+| `.config/nvim/` | Neovim (lazy.nvim, plugins pinned in `lazy-lock.json`) |
+| `.gitconfig`, `.config/git/ignore` | Git (`git lg` log format) |
+| `.config/mise/config.toml` | Runtimes (rust, terraform) |
+| `.claude/` | Claude Code agents, commands, hooks, status line |
+| `Library/Application Support/com.mitchellh.ghostty/config` | Ghostty |
+| `Brewfile` | Homebrew packages |
 
-```bash
+`~/.claude/settings.json` is not managed: it holds machine-specific settings.
+
+## Setup on a new machine
+
+```sh
+# 1. Homebrew
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
 
-2. Install chezmoi:
-
-```bash
+# 2. chezmoi and the dotfiles
 brew install chezmoi
+chezmoi init --apply https://github.com/suzushin54/dotfiles.git
+
+# 3. Packages
+brew bundle install --file=~/Brewfile
+
+# 4. Login shell (macOS default is already zsh)
+chsh -s /bin/zsh
 ```
 
-3. Initialize chezmoi with this repository:
+Then add the `PreToolUse` hook to `~/.claude/settings.json`:
 
-```bash
-chezmoi init https://github.com/suzushin54/dotfiles.git
+```json
+"hooks": {
+  "PreToolUse": [
+    { "matcher": "Bash",
+      "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/guard-rm.sh", "timeout": 5 }] }
+  ]
+}
 ```
 
-4. Apply the dotfiles:
+## Day-to-day
 
-```bash
-chezmoi apply -v
+```sh
+chezmoi edit ~/.zshrc        # edit the source
+chezmoi apply ~/.zshrc       # apply one file
+chezmoi status               # check for drift before a full `chezmoi apply`
+chezmoi cd                   # commit and push from the source directory
 ```
-
-After applying the dotfiles, you may need to:
-
-1. Install Fish shell:
-
-```bash
-brew install fish
-echo /opt/homebrew/bin/fish | sudo tee -a /etc/shells
-chsh -s /opt/homebrew/bin/fish
-```
-
-2. Set up fzf for Fish:
-
-```fish
-fzf --fish | source
-
-curl -sL https://git.io/fisher | source && fisher install jorgebucaran/fisher
-
-fisher install PatrickF1/fzf.fish
-```
-
-3. Set up vim and plugins
-
-```fish
-git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
-
-vim +PluginInstall +qall
-```
-
-## Customizing
-
-To make changes to the dotfiles:
-
-1. Edit the source files in the chezmoi directory:
-
-```bash
-chezmoi edit ~/.config/fish/config.fish
-```
-
-2. Apply the changes:
-
-```bash
-chezmoi apply
-```
-
-3. Commit and push your changes to the repository:
-
-```bash
-chezmoi cd
-git add .
-git commit -m "Update dotfiles"
-git push
-```
-
-## Troubleshooting
-
-If you encounter any issues:
-
-1. Check the output of \`chezmoi doctor\`
-2. Ensure all prerequisites are installed
-3. Check the [chezmoi documentation](https://www.chezmoi.io/docs/how-to/)
-
-For specific issues, please open an issue in this repository.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-

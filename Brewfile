@@ -1,59 +1,63 @@
-tap "bufbuild/buf"
-tap "homebrew/bundle"
-brew "bat"
-brew "chezmoi"
-brew "cocoapods"
-brew "php"
-brew "composer"
-brew "direnv"
-brew "eza"
-brew "fd"
-brew "fish"
+# Brewfile — `brew bundle install --file=~/Brewfile` で復元する
+# 2026-12 棚卸し: 実際に使っているものだけを残した
+
+tap "anomalyco/tap"
+tap "anthropics/tap"
+tap "sqldef/sqldef"
+
+# --- shell / terminal ---
+brew "starship"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+brew "fish"                      # zsh への移行が落ち着いたら削除する
 brew "fzf"
-brew "ghq"
-brew "gopls"
-brew "grpcurl"
-brew "hub"
+brew "fd"
+brew "ripgrep"
+brew "eza"
+brew "bat"
+brew "tree"
 brew "jq"
 brew "jump"
-brew "kubernetes-cli"
-brew "lazygit"
-brew "mise"
-brew "node"
-brew "peco"
-brew "php@8.2"
-brew "pnpm"
-brew "pyenv"
-brew "ripgrep"
-brew "starship"
-brew "tig"
-brew "tree"
-brew "typescript-language-server"
-brew "zsh-autosuggestions"
-brew "bufbuild/buf/buf"
-cask "alt-tab"
-cask "wezterm"
-vscode "fill-labs.dependi"
-vscode "hbenl.vscode-test-explorer"
-vscode "humao.rest-client"
-vscode "jscearcy.rust-doc-viewer"
-vscode "ms-azuretools.vscode-docker"
-vscode "ms-dotnettools.csdevkit"
-vscode "ms-dotnettools.csharp"
-vscode "ms-dotnettools.vscode-dotnet-runtime"
-vscode "ms-dotnettools.vscodeintellicode-csharp"
-vscode "ms-vscode-remote.remote-containers"
-vscode "ms-vscode-remote.remote-ssh"
-vscode "ms-vscode-remote.remote-ssh-edit"
-vscode "ms-vscode-remote.remote-wsl"
-vscode "ms-vscode-remote.vscode-remote-extensionpack"
-vscode "ms-vscode.remote-explorer"
-vscode "ms-vscode.remote-server"
-vscode "ms-vsliveshare.vsliveshare"
-vscode "ms-vsliveshare.vsliveshare"
-vscode "rust-lang.rust-analyzer"
-vscode "swellaby.vscode-rust-test-adapter"
-vscode "tamasfe.even-better-toml"
-vscode "vadimcn.vscode-lldb"
-vscode "vscodevim.vim"
+brew "direnv"
 
+# --- dotfiles / git ---
+brew "chezmoi"
+brew "gh"
+brew "ghq"
+brew "lazygit"
+
+# --- editor ---
+brew "neovim"
+brew "leaf-markdown-viewer"
+
+# --- languages / runtimes ---
+brew "mise"                      # rust / terraform は ~/.config/mise/config.toml
+brew "go"
+brew "node"
+brew "pnpm", link: false
+brew "pyenv"
+brew "uv"
+brew "cocoapods"                 # ruby はこの依存として入る
+
+# --- dev tools ---
+brew "grpcurl"
+brew "mkcert"
+brew "mysql-client"
+brew "sqldef/sqldef/mysqldef", trusted: true
+brew "poppler"
+
+# --- AI agents ---
+brew "codex"
+brew "herdr"
+brew "anomalyco/tap/opencode", trusted: true
+cask "anthropics/tap/ant", trusted: true
+
+# --- apps ---
+cask "alt-tab"
+cask "blackhole-2ch"
+cask "flashspace"
+cask "font-hack-nerd-font"
+cask "keycastr"
+cask "monitorcontrol"
+cask "mysql-shell"
+cask "wezterm"                   # 普段は Ghostty（Ghostty 本体は brew 管理外）

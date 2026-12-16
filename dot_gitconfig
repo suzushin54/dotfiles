@@ -1,0 +1,15 @@
+[user]
+	name = suzushin54
+	email = mkm.snicr@gmail.com
+[core]
+	editor = nvim
+[color]
+	ui = auto
+[credential "https://origin.cursor.com/git"]
+	helper = 
+	helper = !/Users/mkmsnicr/.local/bin/origin credential-helper
+[credential "https://origin.cursor.com"]
+	helper = 
+	helper = !/Users/mkmsnicr/.local/bin/origin credential-helper
+[alias]
+	lg = log --pretty='format:%C(yellow)%h %C(green)%cd %C(reset)%s %C(red)%d %C(cyan)[%an]' --date=iso
