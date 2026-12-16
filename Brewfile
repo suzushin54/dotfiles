@@ -3,6 +3,7 @@
 
 tap "anomalyco/tap"
 tap "anthropics/tap"
+tap "bufbuild/buf"
 
 # --- shell / terminal ---
 brew "starship"
@@ -39,6 +40,7 @@ brew "uv"
 brew "cocoapods"                 # ruby はこの依存として入る
 
 # --- dev tools ---
+brew "bufbuild/buf/buf"
 brew "grpcurl"
 brew "mkcert"
 brew "mysql-client"
