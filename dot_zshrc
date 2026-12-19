@@ -67,6 +67,7 @@ ghqcd() {
 
 # --- alias（独自の名前のみ。vi だけは例外）---
 alias eza='eza --color-scale --git --git-ignore --time-style=iso -a -T -F -h -l -L=1'
+alias ll='eza'                # 上の eza alias がそのまま展開される
 alias md='mkdir'
 alias ...='cd ../..'
 alias vi='nvim'
